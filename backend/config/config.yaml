@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  mode: debug
+
+influxdb:
+  addr: http://localhost:8086
+  token: your-token
+  org: live-monitor
+  bucket: metrics
+
+collector:
+  interval_seconds: 5
+  streams:
+    - id: "stream_001"
+      name: "主直播流"
+      push_url: "rtmp://127.0.0.1:1935/live"
+      edge_nodes:
+        - id: "edge_001"
+          name: "边缘节点1"
+          ip: "192.168.1.101"
+        - id: "edge_002"
+          name: "边缘节点2"
+          ip: "192.168.1.102"
+      origin:
+        id: "origin_001"
+        name: "源站1"
+        ip: "10.0.0.1"
+      players:
+        - id: "player_001"
+          name: "播放端1"
+          ip: "172.16.0.50"
+
+alert:
+  enabled: true
+  rules:
+    - metric: "packet_loss"
+      threshold: 5.0
+      operator: ">"
+      severity: "warning"
+    - metric: "latency"
+      threshold: 500.0
+      operator: ">"
+      severity: "warning"
+    - metric: "bitrate"
+      threshold: 100.0
+      operator: "<"
+      severity: "critical"
